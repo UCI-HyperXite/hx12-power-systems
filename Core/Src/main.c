@@ -190,6 +190,8 @@ int main(void)
   //=============================================================================
 
   /* USER CODE END 2 */
+  throttleTest();
+  killThrottle();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -199,12 +201,12 @@ int main(void)
 		//process_CAN250_msgs(&vfdData);
 		//process_CAN500_msgs(&bmsData, &imdData);
 
-		DAC_SetValue(1000);
-		HAL_Delay(1000);
-		DAC_SetValue(2000);
-		HAL_Delay(1000);
-		DAC_SetValue(4095);
-		HAL_Delay(1000);
+		// DAC_SetValue(1000);
+		// HAL_Delay(1000);
+		// DAC_SetValue(2000);
+		// HAL_Delay(1000);
+		// DAC_SetValue(4095);
+		// HAL_Delay(1000);
 
     /* USER CODE END WHILE */
 
