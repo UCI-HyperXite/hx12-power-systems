@@ -1,4 +1,4 @@
-#include "encoder.h"
+#include "../Inc/encoderDriver.h"
 
 /* 
 initializing raw ticks and time since last reset. 
