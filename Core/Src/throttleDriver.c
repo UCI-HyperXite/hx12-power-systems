@@ -1,6 +1,7 @@
 #include "throttleDriver.h"
 
 //resources used: https://wiki.st.com/stm32mcu/wiki/Getting_started_with_DAC
+// TODO see if the DAC can be removed from Control Board. 
 uint8_t dacBuffer[2];
 uint8_t rxBuf[2];
 
@@ -18,8 +19,11 @@ void HAL_I2C_MasterRxCpltCallback(I2C_HandleTypeDef *hi2c) {
 
 void DAC_SetValue(uint16_t val) {
 	// add some sort of RTOS check so buffer isn't overwritten by another call?
-	// halts execution until I2C line is clear/ready. 
-	while (HAL_I2C_GetState(&hi2c1) != HAL_I2C_STATE_READY) {}
+	// returns if I2C line is not clear/ready. 
+    if (HAL_I2C_GetState(&hi2c1) != HAL_I2C_STATE_READY) {
+        return;
+    }
+
 	// Clamp to 12-bit max
 	if (val > DAC_MAX_VALUE) {
 		val = DAC_MAX_VALUE;
@@ -58,7 +62,7 @@ void accelerate(int targetVal) {
 }
 
 void decelerate(int targetVal) {
-		if (targetVal > DAC_MAX_VALUE) {
+	if (targetVal > DAC_MAX_VALUE) {
 		targetVal = DAC_MAX_VALUE; 
 	}
 
@@ -69,10 +73,12 @@ void decelerate(int targetVal) {
 	for (int dac_value = targetVal; dac_value >= 0; dac_value--) {
 		DAC_SetValue(dac_value);
 		HAL_Delay(STEP_DELAY_MS); 	// changed delay from 1 to 5 milliseconds 
-						// change if its too fast (the LIM blows up)
+									// change if its too fast (the LIM blows up)
 	}
 }
 
 void killThrottle() {
+	// delay so that I2C line is clear before setting to 0. 
+	HAL_Delay(KILL_DELAY_MS);
 	DAC_SetValue(0);
 }
