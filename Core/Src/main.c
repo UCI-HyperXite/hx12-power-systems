@@ -25,6 +25,7 @@
 
 #include "can.h"
 #include "throttleDriver.h"
+#include "encoderDriver.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -190,6 +191,9 @@ int main(void)
   //=============================================================================
 
   /* USER CODE END 2 */
+  // uncomment encoderTest when testing encoder.
+  // encoderTest();
+
   throttleTest();
   killThrottle();
 

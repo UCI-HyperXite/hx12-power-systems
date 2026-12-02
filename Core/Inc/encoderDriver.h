@@ -23,7 +23,8 @@ located at PB4 and PB5. both channels are required to use the same timer.
 #define ENCODER_CPR 16.0f // specifies counts per revolution (4 PPR * 4x quadrature). 
 #define WHEEL_DIAMETER_M 0.065f // wheel diameter in meters. (TODO must be modified to use wheel rather than encoder diameter)
 #define PI 3.14159265f // pi for circle-related calculations. 
-#define METERS_PER_PULSE ((PI * WHEEL_DIAMETER_M) / ENCODER_CPR) // meters per pulse = (pi * diameter) / counts per revolution. 
+#define METERS_PER_PULSE ((PI * WHEEL_DIAMETER_M) / ENCODER_CPR) // meters per pulse = (pi * diameter) / counts per revolution.
+#define ENCODER_TEST_DELAY_MS 50 // specifies 50 millisecond delay for encoderTest method.
 
 extern TIM_HandleTypeDef htim3; // existing instance of timer 3 of type TIM_HandleTypeDef. 
 
@@ -45,5 +46,6 @@ void encoderReset(encoderData *data); // resets encoder.
 // currentTimeMs = current timestamp from GetTick method. 
 void encoderUpdate(encoderData *data, uint32_t rawTicks, uint32_t currentTimeMs); // updates encoder. 
 void encoderPoll(encoderData *data); // reads current timer ticks and time before updating encoder. 
+void encoderTest(void); // executes encoder testing.
 
 #endif

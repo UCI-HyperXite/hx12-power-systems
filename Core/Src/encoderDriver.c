@@ -8,6 +8,7 @@ static keyword is used so that only this file can modify these variables.
 */ 
 static uint16_t lastRawTicks = 0; 
 static uint32_t lastTimeMs = 0;
+static encoderData testData = {0};
 
 void encoderInit(void) {
     // starts hardware quadrature counting on both OUT A (CH1) and OUT B (CH2)
@@ -97,4 +98,14 @@ void encoderPoll(encoderData *data) {
     // both update and poll methods have null checks for redundancy so 
     // they can be used as independent methods. 
     encoderUpdate(data, currentTicks, currentTime);
+}
+
+void encoderTest(void) {
+	encoderInit();
+	encoderReset(&testData);
+
+	while (1) {
+		encoderPoll(&testData);
+		HAL_Delay(ENCODER_TEST_DELAY_MS);
+	}
 }
