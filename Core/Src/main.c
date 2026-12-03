@@ -194,13 +194,15 @@ int main(void)
   //=============================================================================
 
   /* USER CODE END 2 */
+  // uncomment encoderTest() if testing encoder. comment it out again when done.
+  encoderTest();
+
+  // uncomment throttleTest() and killThrottle if testing throttle. comment it out again when done.
+  // throttleTest();
+  // killThrottle();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  encoderTest();
-
-  // throttleTest();
-  // killThrottle();
 
   while (1)
   {
