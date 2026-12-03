@@ -126,9 +126,9 @@ void encoderTest(void) {
         // - distanceMeters (float rounded to 3 decimal places)
         // - velocityMs (float rounded to 3 decimal places)
         // - rpm (float rounded to 1 decimal place)
-        printf("%lu,%lld,%.3f,%.3f,%.1f\r\n",
+        printf("%lu,%ld,%.3f,%.3f,%.1f\r\n",
                HAL_GetTick(),
-               (long long)testData.totalPulses,
+               (long)testData.totalPulses,
                testData.distanceMeters,
                testData.velocityMs,
                testData.rpm);
