@@ -10,12 +10,10 @@ static uint16_t lastRawTicks = 0;
 static uint32_t lastTimeMs = 0;
 static encoderData testData = {0};
 
-// bridges printf with the STM32 hardware UART pins.
+// bridges printf with the STM32 SWV debug console via the Serial Wire Output (SWO).
 int __io_putchar(int ch) {
-    // forwards each character (byte) over huart3.
-    // HAL_MAX_DELAY = max amount of time the UART line needs to wait
-    // to send the next byte before timing out.
-    // HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+	// sends the character to the ITM (Instrumentation Trace Macrocell),
+	// a hardware debugging block instead ARM processors. routes character to SWO.
 	ITM_SendChar((uint32_t)ch);
     // returns the integer so that printf knows to send the next one.
     return ch;
@@ -122,13 +120,13 @@ void encoderTest(void) {
         encoderPoll(&testData);
         // prints (in this order):
         // - the time in milliseconds since the STM32 booted up. (long unsigned)
-        // - totalPulses. (long long decimal)
-        // - distanceMeters (float rounded to 3 decimal places)
-        // - velocityMs (float rounded to 3 decimal places)
-        // - rpm (float rounded to 1 decimal place)
-        printf("%lu,%lld,%.3f,%.3f,%.1f\r\n",
+        // - totalPulses. (long decimal)
+        // - distanceMeters (float formatted to 3 decimal places)
+        // - velocityMs (float formatted to 3 decimal places)
+        // - rpm (float formatted to 1 decimal place)
+        printf("%lu,%ld,%.3f,%.3f,%.1f\r\n",
                HAL_GetTick(),
-               (long long)testData.totalPulses,
+               (long)testData.totalPulses,
                testData.distanceMeters,
                testData.velocityMs,
                testData.rpm);

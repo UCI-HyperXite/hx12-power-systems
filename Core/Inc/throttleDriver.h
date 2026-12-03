@@ -8,6 +8,7 @@
 
 #include "stm32h7xx_hal.h"
 
+// TODO changed DAC_MAX_VALUE from 4095 to 204 for Integration Testing. Will change it back.
 #define DAC_MAX_VALUE 204 //granularity = 12 bits, 4096 increments (1.22mV per change)
 #define DAC_ADDR 0xC6 // throttle DAC address (0x63 shifted left, 0x63 << 1 = 0xC6)
 #define STEP_DELAY_MS 5 // specifies HAL delay for accelerating and decelerating 
