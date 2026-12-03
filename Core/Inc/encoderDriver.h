@@ -1,5 +1,5 @@
-#ifndef ENCODER_H
-#define ENCODER_H
+#ifndef ENCODER_DRIVER_H
+#define ENCODER_DRIVER_H
 
 // importing necessary libraries. 
 #include <stdio.h>
