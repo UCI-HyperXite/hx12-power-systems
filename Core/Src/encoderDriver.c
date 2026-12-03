@@ -10,6 +10,17 @@ static uint16_t lastRawTicks = 0;
 static uint32_t lastTimeMs = 0;
 static encoderData testData = {0};
 
+// bridges printf with the STM32 hardware UART pins.
+int __io_putchar(int ch) {
+    // forwards each character (byte) over huart3.
+    // HAL_MAX_DELAY = max amount of time the UART line needs to wait
+    // to send the next byte before timing out.
+    // HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+	ITM_SendChar((uint32_t)ch);
+    // returns the integer so that printf knows to send the next one.
+    return ch;
+}
+
 void encoderInit(void) {
     // starts hardware quadrature counting on both OUT A (CH1) and OUT B (CH2)
     HAL_TIM_Encoder_Start(&ENCODER_TIM, TIM_CHANNEL_ALL); 
@@ -101,11 +112,27 @@ void encoderPoll(encoderData *data) {
 }
 
 void encoderTest(void) {
-	encoderInit();
-	encoderReset(&testData);
+    encoderInit();
+    encoderReset(&testData);
 
-	while (1) {
-		encoderPoll(&testData);
-		HAL_Delay(ENCODER_TEST_DELAY_MS);
-	}
+    // prints CSV column headers once at the start of the test.
+    printf("Time_ms,TotalPulses,Distance_m,Velocity_ms,RPM\r\n");
+
+    while (1) {
+        encoderPoll(&testData);
+        // prints (in this order):
+        // - the time in milliseconds since the STM32 booted up. (long unsigned)
+        // - totalPulses. (long long decimal)
+        // - distanceMeters (float rounded to 3 decimal places)
+        // - velocityMs (float rounded to 3 decimal places)
+        // - rpm (float rounded to 1 decimal place)
+        printf("%lu,%lld,%.3f,%.3f,%.1f\r\n",
+               HAL_GetTick(),
+               (long long)testData.totalPulses,
+               testData.distanceMeters,
+               testData.velocityMs,
+               testData.rpm);
+        HAL_Delay(ENCODER_TEST_DELAY_MS);
+    }
 }
+

@@ -27,6 +27,7 @@ located at PB4 and PB5. both channels are required to use the same timer.
 #define ENCODER_TEST_DELAY_MS 50 // specifies 50 millisecond delay for encoderTest method.
 
 extern TIM_HandleTypeDef htim3; // existing instance of timer 3 of type TIM_HandleTypeDef. 
+// extern UART_HandleTypeDef huart3; // existing instance of uart config object of type UART_HandleTypeDef.
 
 // encoder data struct. 
 typedef struct {
