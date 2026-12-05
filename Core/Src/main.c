@@ -195,17 +195,38 @@ int main(void)
 
   /* USER CODE END 2 */
   // uncomment encoderTest() if testing encoder. comment it out again when done.
-  encoderTest();
+  // encoderTest();
 
   // uncomment throttleTest() and killThrottle if testing throttle. comment it out again when done.
   // throttleTest();
   // killThrottle();
 
+  throttleInit();
+  throttleSetPercent(0);
+  HAL_Delay(500);
+
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+  /*
+  printf("50 percent flash");
+  throttleSetPercent(50);
+  HAL_Delay(5000);
+  printf("5 percent");
+  throttleSetPercent(5);
+  HAL_Delay(30000);
+  printf("0 percent");
+  throttleSetPercent(0);
+  */
 
   while (1)
   {
+
+	  	throttleSetPercent(0);
+////	  	HAL_Delay(3000);
+	  	// throttleSetPercent(100);
+	  	// HAL_Delay(3000);
+	  	// throttleSetPercent(20);
+	  	// HAL_Delay(3000);
 		//process_CAN250_msgs(&vfdData);
 		//process_CAN500_msgs(&bmsData, &imdData);
 

@@ -18,7 +18,7 @@ extern DAC_HandleTypeDef hdac1; //defined in main
 extern I2C_HandleTypeDef hi2c1;
 
 
-void DAC_SetValue(uint16_t val);
+// void DAC_SetValue(uint16_t val);
 
 void throttleTest();
 
@@ -27,5 +27,10 @@ void accelerate(int targetVal);
 void decelerate(int targetVal);
 
 void killThrottle();
+
+// added methods
+void throttleInit(void);
+void DAC_SetValue(uint16_t val);
+void throttleSetPercent(float pct);
 
 #endif
