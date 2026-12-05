@@ -190,18 +190,30 @@ int main(void)
 
   //=============================================================================
 
+  throttleInit();
+//  HAL_Delay(5000);
+//  throttleTest();
+//  killThrottle();
+  throttleSetPercent(0);
+  HAL_Delay(10000);
   /* USER CODE END 2 */
   // uncomment encoderTest when testing encoder.
   // encoderTest();
 
-  throttleTest();
-  killThrottle();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 
   while (1)
   {
+	  	  throttleSetPercent(50);
+	 	  HAL_Delay(3000);
+
+//	 	  throttleSetPercent(20);
+//	 	  HAL_Delay(3000);
+//
+//	 	  throttleSetPercent(40);
+//	 	  HAL_Delay(3000);
 		//process_CAN250_msgs(&vfdData);
 		//process_CAN500_msgs(&bmsData, &imdData);
 
